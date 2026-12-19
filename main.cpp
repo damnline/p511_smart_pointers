@@ -129,8 +129,39 @@ void shared_ptr_example() {
 
 	cout << "Count of pointers(sh_ptr): " << sh_ptr1.use_count() << endl;
 
+
+	// Danger Zone: Циклічне посилання
 	std::shared_ptr user1 = std::make_shared<User>("User1");
 	std::shared_ptr user2 = std::make_shared<User>("User2");
+
+
+	user1->bestFriend = user2;
+	user2->bestFriend = user1;
+
+	cout << "User1 pointer count: " << user1.use_count() << endl;
+	cout << "User2 pointer count: " << user2.use_count() << endl;
+	/*
+	1. Знищується локальна змінна юзер1 у об'єкта юзер1 залишається один покажчик(юзер2 тримає в собі адресу юзер1 в бестФренд)
+	2. Знищується локальна зміна юзер2 у об'єкта юзер2 також залишається один покаєчик(юзер1 тримає в собі адресу юзер2 в бестФренд)
+	3. Ні у кого не спрацює delete, тому що в кучі, об'єкти один на одного посилаются. 
+	В shared_ptr очистка кучі не виконається до тих пір поки на неї існують посилання
+	*/
+	
+}
+
+struct Node {
+	string name;
+	shared_ptr<Node> next; // Сильне володіння
+	weak_ptr<Node> prev; // Слабке володіння
+	Node(string n) :name(n) { cout << "Node is created: " << name << endl; }
+	~Node() { cout << "Node is deleted" << endl; }
+};
+void weak_ptr_example() {
+	auto a = std::make_shared<Node>("A");
+	auto b = std::make_shared<Node>("B");
+
+	a->next = b; // b:counter->2
+	b->prev = a; // a: counter->1
 }
 
 int main() {
@@ -147,7 +178,8 @@ int main() {
 	//make_query(0); // виток пам'яті
 	//make_query(10);
 
-	shared_ptr_example();
+	//shared_ptr_example();
+	weak_ptr_example();
 
 	return 0;
 
