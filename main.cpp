@@ -92,6 +92,13 @@ void unique_ptr_example() {
 	// Для нас розробників це великий плюс, нас це звільняє від зайвої роботи. 
 }
 
+struct User {
+	string name;
+	shared_ptr<User> bestFriend;
+
+	User(string n) :name(n) {};
+	~User() { cout << "\n" << name << " leaved chat\n"; }
+};
 void shared_ptr_example() {
 	std::shared_ptr<int> sh_ptr1 = std::make_shared<int>(10);
 	cout << "Address of sh_ptr1: " << sh_ptr1 << endl;
@@ -121,6 +128,9 @@ void shared_ptr_example() {
 	}
 
 	cout << "Count of pointers(sh_ptr): " << sh_ptr1.use_count() << endl;
+
+	std::shared_ptr user1 = std::make_shared<User>("User1");
+	std::shared_ptr user2 = std::make_shared<User>("User2");
 }
 
 int main() {
