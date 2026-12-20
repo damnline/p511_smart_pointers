@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="p511_smart_pointers.vcxproj" />
+  <Project Path="p511_smart_pointers.vcxproj" Id="0543f337-db5d-4be6-96f7-8e8d438f3166" />
 </Solution>
